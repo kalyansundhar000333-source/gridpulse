@@ -1,0 +1,362 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 25% 3%;
+    --foreground: 200 20% 90%;
+
+    --card: 230 20% 8%;
+    --card-foreground: 200 20% 90%;
+
+    --popover: 230 20% 8%;
+    --popover-foreground: 200 20% 90%;
+
+    --primary: 190 100% 50%;
+    --primary-foreground: 230 25% 3%;
+
+    --secondary: 230 18% 12%;
+    --secondary-foreground: 200 20% 80%;
+
+    --muted: 230 15% 10%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 280 100% 65%;
+    --accent-foreground: 230 25% 3%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 160 100% 45%;
+    --success-foreground: 230 25% 3%;
+
+    --warning: 45 100% 55%;
+    --warning-foreground: 230 25% 3%;
+
+    --critical: 0 85% 55%;
+    --critical-foreground: 210 40% 98%;
+
+    --neon-cyan: 190 100% 50%;
+    --neon-magenta: 310 100% 60%;
+    --neon-green: 160 100% 45%;
+    --neon-red: 0 100% 55%;
+    --neon-blue: 220 100% 60%;
+    --neon-purple: 270 100% 65%;
+
+    --border: 230 15% 15%;
+    --input: 230 15% 15%;
+    --ring: 190 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 230 22% 5%;
+    --sidebar-foreground: 200 20% 90%;
+    --sidebar-primary: 190 100% 50%;
+    --sidebar-primary-foreground: 230 25% 3%;
+    --sidebar-accent: 230 18% 12%;
+    --sidebar-accent-foreground: 200 20% 80%;
+    --sidebar-border: 230 15% 15%;
+    --sidebar-ring: 190 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-xl;
+    background: linear-gradient(
+      135deg,
+      hsl(230 20% 8% / 0.6),
+      hsl(230 20% 6% / 0.4)
+    );
+    border: 1px solid hsl(var(--neon-cyan) / 0.12);
+    box-shadow:
+      0 0 20px hsl(var(--neon-cyan) / 0.03),
+      inset 0 1px 0 hsl(200 20% 90% / 0.03);
+    backdrop-filter: blur(20px);
+    transition: border-color 0.5s, box-shadow 0.5s;
+  }
+
+  .glass-panel:hover {
+    border-color: hsl(var(--neon-cyan) / 0.25);
+    box-shadow:
+      0 0 30px hsl(var(--neon-cyan) / 0.06),
+      inset 0 1px 0 hsl(200 20% 90% / 0.05);
+  }
+
+  .glass-panel-magenta {
+    @apply glass-panel;
+    border-color: hsl(var(--neon-magenta) / 0.15);
+    box-shadow: 0 0 20px hsl(var(--neon-magenta) / 0.04);
+  }
+
+  .status-indicator {
+    @apply inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+
+  .status-normal {
+    @apply status-indicator;
+    background: hsl(var(--success) / 0.12);
+    color: hsl(var(--success));
+    text-shadow: 0 0 8px hsl(var(--success) / 0.5);
+  }
+
+  .status-warning {
+    @apply status-indicator;
+    background: hsl(var(--warning) / 0.12);
+    color: hsl(var(--warning));
+    text-shadow: 0 0 8px hsl(var(--warning) / 0.5);
+  }
+
+  .status-critical {
+    @apply status-indicator;
+    background: hsl(var(--critical) / 0.12);
+    color: hsl(var(--critical));
+    text-shadow: 0 0 8px hsl(var(--critical) / 0.5);
+  }
+
+  .data-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+
+  .metric-label {
+    @apply text-xs uppercase tracking-widest font-medium;
+    font-family: 'Orbitron', sans-serif;
+    color: hsl(var(--muted-foreground));
+    font-size: 8px;
+  }
+
+  .panel-title {
+    @apply text-sm font-bold uppercase tracking-widest;
+    font-family: 'Orbitron', sans-serif;
+    color: hsl(var(--neon-cyan) / 0.7);
+    font-size: 10px;
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .btn-industrial {
+    @apply px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-300;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .btn-industrial:hover {
+    border-color: hsl(var(--neon-cyan) / 0.4);
+    box-shadow: 0 0 15px hsl(var(--neon-cyan) / 0.1);
+  }
+
+  .btn-industrial-primary {
+    @apply btn-industrial;
+    background: hsl(var(--neon-cyan) / 0.12);
+    color: hsl(var(--neon-cyan));
+    border-color: hsl(var(--neon-cyan) / 0.3);
+    text-shadow: 0 0 8px hsl(var(--neon-cyan) / 0.5);
+  }
+
+  .btn-industrial-primary:hover {
+    background: hsl(var(--neon-cyan) / 0.2);
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.15);
+  }
+
+  .btn-industrial-danger {
+    @apply btn-industrial;
+    background: hsl(var(--neon-red) / 0.1);
+    color: hsl(var(--neon-red));
+    border-color: hsl(var(--neon-red) / 0.3);
+    text-shadow: 0 0 8px hsl(var(--neon-red) / 0.5);
+  }
+
+  .btn-industrial-danger:hover {
+    background: hsl(var(--neon-red) / 0.2);
+    box-shadow: 0 0 20px hsl(var(--neon-red) / 0.15);
+  }
+
+  .neon-text-cyan {
+    color: hsl(var(--neon-cyan));
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.5), 0 0 30px hsl(var(--neon-cyan) / 0.2);
+  }
+
+  .neon-text-magenta {
+    color: hsl(var(--neon-magenta));
+    text-shadow: 0 0 10px hsl(var(--neon-magenta) / 0.5), 0 0 30px hsl(var(--neon-magenta) / 0.2);
+  }
+
+  .neon-text-green {
+    color: hsl(var(--neon-green));
+    text-shadow: 0 0 10px hsl(var(--neon-green) / 0.5), 0 0 30px hsl(var(--neon-green) / 0.2);
+  }
+
+  .neon-text-red {
+    color: hsl(var(--neon-red));
+    text-shadow: 0 0 10px hsl(var(--neon-red) / 0.5), 0 0 30px hsl(var(--neon-red) / 0.2);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+/* ============ STAR FIELD ============ */
+.star-field {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 0%, hsl(230 30% 8%) 0%, hsl(230 25% 3%) 60%, hsl(240 20% 1%) 100%);
+}
+
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1px 1px at var(--x1, 10%) var(--y1, 20%), hsl(var(--neon-cyan) / 0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at var(--x2, 30%) var(--y2, 60%), hsl(200 20% 90% / 0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at var(--x3, 70%) var(--y3, 10%), hsl(var(--neon-cyan) / 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at var(--x4, 85%) var(--y4, 45%), hsl(var(--neon-magenta) / 0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at var(--x5, 50%) var(--y5, 80%), hsl(200 20% 90% / 0.3) 0%, transparent 100%);
+}
+
+/* ============ HEARTBEAT ============ */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  5% { transform: scale(1.08); }
+  10% { transform: scale(1); }
+  15% { transform: scale(1.12); }
+  25% { transform: scale(1); }
+}
+
+@keyframes heart-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 30px hsl(var(--neon-cyan) / 0.3),
+      0 0 60px hsl(var(--neon-cyan) / 0.15),
+      0 0 100px hsl(var(--neon-magenta) / 0.08),
+      inset 0 0 30px hsl(var(--neon-cyan) / 0.05);
+  }
+  15% {
+    box-shadow:
+      0 0 50px hsl(var(--neon-cyan) / 0.5),
+      0 0 100px hsl(var(--neon-cyan) / 0.25),
+      0 0 150px hsl(var(--neon-magenta) / 0.15),
+      inset 0 0 50px hsl(var(--neon-cyan) / 0.1);
+  }
+}
+
+@keyframes heart-glow-warning {
+  0%, 100% {
+    box-shadow:
+      0 0 30px hsl(var(--warning) / 0.3),
+      0 0 60px hsl(var(--warning) / 0.15),
+      0 0 100px hsl(var(--neon-magenta) / 0.08),
+      inset 0 0 30px hsl(var(--warning) / 0.05);
+  }
+  15% {
+    box-shadow:
+      0 0 50px hsl(var(--warning) / 0.5),
+      0 0 100px hsl(var(--warning) / 0.25),
+      0 0 150px hsl(var(--neon-red) / 0.15),
+      inset 0 0 50px hsl(var(--warning) / 0.1);
+  }
+}
+
+@keyframes heart-glow-critical {
+  0%, 100% {
+    box-shadow:
+      0 0 30px hsl(var(--neon-red) / 0.4),
+      0 0 60px hsl(var(--neon-red) / 0.2),
+      0 0 100px hsl(var(--neon-magenta) / 0.1),
+      inset 0 0 30px hsl(var(--neon-red) / 0.08);
+  }
+  15% {
+    box-shadow:
+      0 0 60px hsl(var(--neon-red) / 0.6),
+      0 0 120px hsl(var(--neon-red) / 0.3),
+      0 0 180px hsl(var(--neon-magenta) / 0.2),
+      inset 0 0 60px hsl(var(--neon-red) / 0.15);
+  }
+}
+
+@keyframes ring-expand {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ============ FLOATING ============ */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.3deg); }
+}
+
+/* ============ NERVE PULSE ============ */
+@keyframes nerve-pulse {
+  0% { stroke-dashoffset: 30; opacity: 0.2; }
+  50% { opacity: 0.8; }
+  100% { stroke-dashoffset: -30; opacity: 0.2; }
+}
+
+@keyframes nerve-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px hsl(var(--neon-cyan) / 0.4)); }
+  50% { filter: drop-shadow(0 0 6px hsl(var(--neon-cyan) / 0.7)); }
+}
+
+/* ============ EKG LINE ============ */
+@keyframes ekg-draw {
+  0% { stroke-dashoffset: 400; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.ekg-line {
+  stroke-dasharray: 400;
+  animation: ekg-draw 2s linear infinite;
+}
+
+/* ============ ORBIT BUTTONS ============ */
+.orbit-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, hsl(230 20% 8% / 0.7), hsl(230 20% 5% / 0.5));
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--neon-cyan) / 0.2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.06), inset 0 1px 0 hsl(200 20% 90% / 0.04);
+}
+
+.orbit-btn:hover {
+  border-color: var(--btn-color, hsl(var(--neon-cyan)));
+  box-shadow: 0 0 30px hsl(var(--neon-cyan) / 0.15), 0 0 60px hsl(var(--neon-cyan) / 0.06);
+  background: linear-gradient(135deg, hsl(230 20% 10% / 0.8), hsl(230 20% 7% / 0.6));
+}
